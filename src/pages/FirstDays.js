@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import Page, { Box, Cite } from '../components/Page';
 import WhenToCall from '../components/WhenToCall';
 import BleedingTimer from '../components/BleedingTimer';
+import { BleedingPressureDiagram } from '../components/Diagrams';
 import { AlertIcon, PhoneIcon } from '../components/Art';
 
 const SECTIONS = [
@@ -65,6 +66,7 @@ export default function FirstDays() {
       </Box>
 
       <p>Otherwise, follow these steps:</p>
+      <BleedingPressureDiagram />
       <ol className="steps">
         <li>
           <strong>Lie down or sit down.</strong>

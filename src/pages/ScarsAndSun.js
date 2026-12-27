@@ -1,5 +1,6 @@
 import Page, { Box, Cite } from '../components/Page';
 import { AlertIcon } from '../components/Art';
+import { MelanomaAbcdeDiagram } from '../components/Diagrams';
 
 const SECTIONS = [
   { id: 'scar-changes', label: 'How scars change' },
@@ -185,24 +186,7 @@ export default function ScarsAndSun() {
         Melanoma is another type of skin cancer. Check your moles for these signs:
         <Cite id="aad-abcde" />
       </p>
-      <ul>
-        <li>
-          <strong>A</strong>symmetry: one half does not match the other.
-        </li>
-        <li>
-          <strong>B</strong>order: the edge is uneven or blurry.
-        </li>
-        <li>
-          <strong>C</strong>olor: more than one color.
-        </li>
-        <li>
-          <strong>D</strong>iameter: usually bigger than a pencil eraser, about 6 millimeters (¼ inch), but it can be
-          smaller.
-        </li>
-        <li>
-          <strong>E</strong>volving: changing in size, shape, or color.
-        </li>
-      </ul>
+      <MelanomaAbcdeDiagram />
       <p>
         Also see your skin doctor for any new spot. Go for a spot that looks different from your others, or one that
         itches or bleeds.

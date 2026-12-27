@@ -1,8 +1,8 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { BrowserRouter, Routes, Route, Navigate, Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import './styles.css';
 import { LAST_REVIEWED } from './content/site';
-import { AlertIcon, BrandMark } from './components/Art';
+import { AlertIcon, BrandMark, CloseIcon, MenuIcon } from './components/Art';
 
 import Home from './pages/Home';
 import FirstDays from './pages/FirstDays';
@@ -87,6 +87,10 @@ function TextSize({ size, setSize }) {
 function Header() {
   const [open, setOpen] = useState(false);
   const [size, setSize] = useState(readStoredSize);
+  const [navMaxHeight, setNavMaxHeight] = useState(null);
+  const headerRef = useRef(null);
+  const headerBarRef = useRef(null);
+  const menuBtnRef = useRef(null);
   const location = useLocation();
 
   useEffect(() => setOpen(false), [location]);
@@ -98,9 +102,48 @@ function Header() {
     } catch {}
   }, [size]);
 
+  useEffect(() => {
+    if (!open) {
+      setNavMaxHeight(null);
+      return undefined;
+    }
+
+    const updateMaxHeight = () => {
+      const bar = headerBarRef.current;
+      if (!bar) return;
+      const bottom = bar.getBoundingClientRect().bottom;
+      setNavMaxHeight(Math.max(160, Math.floor(window.innerHeight - bottom)));
+    };
+
+    const onKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        setOpen(false);
+        menuBtnRef.current?.focus();
+      }
+    };
+
+    const onPointerDown = (event) => {
+      if (headerRef.current && !headerRef.current.contains(event.target)) {
+        setOpen(false);
+      }
+    };
+
+    updateMaxHeight();
+    window.addEventListener('keydown', onKeyDown);
+    window.addEventListener('resize', updateMaxHeight, { passive: true });
+    window.addEventListener('scroll', updateMaxHeight, { passive: true });
+    document.addEventListener('pointerdown', onPointerDown);
+    return () => {
+      window.removeEventListener('keydown', onKeyDown);
+      window.removeEventListener('resize', updateMaxHeight);
+      window.removeEventListener('scroll', updateMaxHeight);
+      document.removeEventListener('pointerdown', onPointerDown);
+    };
+  }, [open]);
+
   const item = (link, className) => (
     <li key={link.to} className={className}>
-      <NavLink to={link.to} end className={link.urgent ? 'nav-urgent' : undefined}>
+      <NavLink to={link.to} end={link.to === '/'} className={link.urgent ? 'nav-urgent' : undefined}>
         {link.label}
       </NavLink>
     </li>
@@ -117,8 +160,8 @@ function Header() {
           <TextSize size={size} setSize={setSize} />
         </div>
       </div>
-      <header className="site-header">
-        <div className="wrap header-bar">
+      <header className="site-header" ref={headerRef}>
+        <div className="wrap header-bar" ref={headerBarRef}>
           <Link to="/" className="wordmark" aria-label="Mohs Wound Care, home">
             <BrandMark />
             <span className="wordmark-text">
@@ -127,22 +170,32 @@ function Header() {
             </span>
           </Link>
           <div className="header-actions">
-            <Link to="/warning-signs" className="urgent-pill">
+            <Link to="/warning-signs" className="urgent-pill" aria-label="Warning signs and when to call">
               <AlertIcon />
-              <span>When to call</span>
+              <span className="urgent-label-full">When to call</span>
+              <span className="urgent-label-short" aria-hidden="true">
+                Call help
+              </span>
             </Link>
             <button
+              ref={menuBtnRef}
               type="button"
               className="menu-button"
               aria-expanded={open}
               aria-controls="site-nav"
               onClick={() => setOpen(!open)}
             >
-              {open ? 'Close menu' : 'Menu'}
+              {open ? <CloseIcon /> : <MenuIcon />}
+              <span>{open ? 'Close' : 'Menu'}</span>
             </button>
           </div>
         </div>
-        <nav id="site-nav" className={`site-nav${open ? ' open' : ''}`} aria-label="Main">
+        <nav
+          id="site-nav"
+          className={`site-nav${open ? ' open' : ''}`}
+          aria-label="Main"
+          style={open && navMaxHeight ? { maxHeight: `${navMaxHeight}px` } : undefined}
+        >
           <div className="wrap">
             <ul>
               {item({ to: '/', label: 'Home' })}
@@ -179,14 +232,18 @@ function Footer() {
             </p>
           </div>
         </div>
-        <p className="footer-meta">
-          Written by Parker Smith, medical student. Not yet reviewed by a doctor. Last reviewed {LAST_REVIEWED}. No ads,
-          no sponsors, no tracking.
-          <br />
-          <Link to="/about#author">About the author</Link> · <Link to="/about#sources">How sources are chosen</Link> ·{' '}
-          <Link to="/about#privacy">Privacy</Link> · <Link to="/about#contact">Report a mistake</Link> · ©{' '}
-          {new Date().getFullYear()} Parker Smith
-        </p>
+        <div className="footer-meta">
+          <p className="footer-credit">
+            Written by Parker Smith, medical student. Not yet reviewed by a doctor. Last reviewed {LAST_REVIEWED}. No
+            ads, no sponsors, no tracking. © {new Date().getFullYear()} Parker Smith
+          </p>
+          <nav className="footer-links" aria-label="Site information">
+            <Link to="/about#author">About the author</Link>
+            <Link to="/about#sources">How sources are chosen</Link>
+            <Link to="/about#privacy">Privacy</Link>
+            <Link to="/about#contact">Report a mistake</Link>
+          </nav>
+        </div>
       </div>
     </footer>
   );
@@ -203,7 +260,11 @@ function ScrollManager() {
         return;
       }
     }
-    window.scrollTo(0, 0);
+    try {
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    } catch {
+      window.scrollTo(0, 0);
+    }
   }, [pathname, hash]);
 
   return null;

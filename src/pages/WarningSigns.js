@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import Page, { Box, Cite } from '../components/Page';
 import WhenToCall from '../components/WhenToCall';
+import { NormalVsInfectionDiagram } from '../components/Diagrams';
 
 const SECTIONS = [
   { id: 'when-to-call', label: 'When to get help' },
@@ -27,6 +28,7 @@ export default function WarningSigns() {
         Some discomfort, redness, and swelling after surgery are expected. They should slowly get better.
         <Cite id="acms-postop" />
       </p>
+      <NormalVsInfectionDiagram />
       <Box kind="normal" title="These are usually normal" headingLevel={3}>
         <ul>
           <li>

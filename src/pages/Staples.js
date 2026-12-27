@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import Page, { Box, Cite } from '../components/Page';
 import WhenToCall from '../components/WhenToCall';
 import SupplyChecklist from '../components/SupplyChecklist';
+import { DailyCareDiagram } from '../components/Diagrams';
 import { StaplesDiagram } from '../components/Art';
 
 const SUPPLIES = [
@@ -28,6 +29,7 @@ export default function Staples() {
       breadcrumb="Staples"
       lede="For wounds closed with small metal staples. There may also be stitches deeper down that dissolve on their own."
       diagram={<StaplesDiagram />}
+      diagramCaption="Small metal staples holding skin edges together"
       woundGuide
       sections={SECTIONS}
       prev={{ to: '/tape-strips', label: 'Tape strips' }}
@@ -51,6 +53,7 @@ export default function Staples() {
 
       <h2 id="daily-care">Daily care, step by step</h2>
       <p>Start after the first 24 to 48 hours, unless your surgeon told you something different.</p>
+      <DailyCareDiagram variant="staples" />
       <ol className="steps">
         <li>
           <strong>Wash your hands.</strong>

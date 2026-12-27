@@ -108,3 +108,62 @@ test('20-minute bleeding timer starts, pauses, and resets', () => {
   fireEvent.click(screen.getByRole('button', { name: /start over/i }));
   expect(screen.getByRole('button', { name: /start 20-minute timer/i })).toBeInTheDocument();
 });
+
+test('trailing-slash URLs mark active nav and wound switcher links', () => {
+  renderAt('/stitches/');
+  const switcher = screen.getByRole('navigation', { name: /switch wound type/i });
+  const stitchesLink = switcher.querySelector('a[href="/stitches"]');
+  expect(stitchesLink).toHaveAttribute('aria-current', 'page');
+
+  const { unmount } = renderAt('/first-48-hours/');
+  const mainNav = screen.getAllByRole('navigation', { name: /^main$/i }).at(-1);
+  const firstDaysLink = mainNav.querySelector('a[href="/first-48-hours"]');
+  expect(firstDaysLink).toHaveAttribute('aria-current', 'page');
+  unmount();
+});
+
+test('mobile menu opens, closes on click, returns focus on Escape, and closes on outside click', () => {
+  renderAt('/');
+  const menuBtn = screen.getByRole('button', { name: /^menu$/i });
+  expect(menuBtn).toHaveAttribute('aria-expanded', 'false');
+  fireEvent.click(menuBtn);
+  expect(menuBtn).toHaveAttribute('aria-expanded', 'true');
+  fireEvent.keyDown(window, { key: 'Escape' });
+  expect(menuBtn).toHaveAttribute('aria-expanded', 'false');
+  expect(menuBtn).toHaveFocus();
+
+  fireEvent.click(menuBtn);
+  expect(menuBtn).toHaveAttribute('aria-expanded', 'true');
+  fireEvent.pointerDown(document.body);
+  expect(menuBtn).toHaveAttribute('aria-expanded', 'false');
+});
+
+test('on-page table of contents toggle switches aria-expanded', () => {
+  renderAt('/stitches');
+  const tocBtn = screen.getByRole('button', { name: /jump to a section/i });
+  expect(tocBtn).toHaveAttribute('aria-expanded', 'false');
+  fireEvent.click(tocBtn);
+  expect(tocBtn).toHaveAttribute('aria-expanded', 'true');
+});
+
+test('diagrams render with unique SVG gradient IDs on Home and interior pages', () => {
+  const routes = ['/', '/first-48-hours', '/stitches', '/staples', '/open-wound', '/warning-signs', '/scars-and-sun'];
+  for (const route of routes) {
+    const { container, unmount } = renderAt(route);
+    const ids = [...container.querySelectorAll('svg [id]')].map((el) => el.getAttribute('id'));
+    expect(new Set(ids).size).toBe(ids.length);
+    unmount();
+  }
+});
+
+test('clinical routine diagrams avoid conflicting step numbers above numbered checklists', () => {
+  for (const route of ['/first-48-hours', '/stitches', '/staples', '/open-wound']) {
+    const { container, unmount } = renderAt(route);
+    const titles = [...container.querySelectorAll('.diagram-step-title')].map((el) => el.textContent.trim());
+    expect(titles.length).toBeGreaterThan(0);
+    for (const title of titles) {
+      expect(title).not.toMatch(/^\d+\./);
+    }
+    unmount();
+  }
+});

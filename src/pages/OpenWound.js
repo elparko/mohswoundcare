@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import Page, { Box, Cite } from '../components/Page';
 import WhenToCall from '../components/WhenToCall';
 import SupplyChecklist from '../components/SupplyChecklist';
+import { DailyCareDiagram, OpenWoundStagesDiagram } from '../components/Diagrams';
 import { OpenWoundDiagram, PhoneIcon } from '../components/Art';
 
 const SUPPLIES = [
@@ -30,6 +31,7 @@ export default function OpenWound() {
       breadcrumb="Left open to heal"
       lede="For wounds with no stitches, left to fill in and close on their own. Doctors call this healing by second intention."
       diagram={<OpenWoundDiagram />}
+      diagramCaption="Moist open wound filling in from the bottom"
       woundGuide
       sections={SECTIONS}
       prev={{ to: '/skin-graft', label: 'Skin graft' }}
@@ -54,6 +56,7 @@ export default function OpenWound() {
         the edges, and the wound pulls in and gets smaller.
         <Cite id="potluru-2025-sih-review" />
       </p>
+      <OpenWoundStagesDiagram />
       <p>
         Where the wound is affects how it looks when healed. Wounds in curved-in places often heal so well the scar is
         hard to see. Examples are the inner corner of the eye and the bowl of the ear. Wounds on rounded places, like
@@ -70,6 +73,7 @@ export default function OpenWound() {
 
       <h2 id="daily-care">Daily care, step by step</h2>
       <p>Start after the first bandage comes off. Do it once a day.</p>
+      <DailyCareDiagram variant="open" />
       <ol className="steps">
         <li>
           <strong>Wash your hands.</strong>

@@ -19,6 +19,7 @@ export default function TapeStrips() {
       breadcrumb="Tape strips"
       lede="For wounds closed with thin strips of paper tape, often called Steri-Strips. There may also be stitches under the skin that dissolve on their own."
       diagram={<TapeStripsDiagram />}
+      diagramCaption="Thin white paper strips across the wound"
       woundGuide
       sections={SECTIONS}
       prev={{ to: '/stitches', label: 'Stitches' }}

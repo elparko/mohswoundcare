@@ -113,7 +113,7 @@ export default function Home() {
                 <span className="action-title">The first 48 hours &amp; bleeding steps</span>
                 <span className="action-sub">First bandage, 20-minute pressure timer, medicines, and swelling.</span>
               </span>
-              <ArrowRightIcon />
+              <ArrowRightIcon className="action-arrow" />
             </Link>
             <Link to="/warning-signs" className="action-card urgent">
               <span className="action-body">
@@ -121,7 +121,7 @@ export default function Home() {
                 <span className="action-title">Warning signs &amp; when to call</span>
                 <span className="action-sub">What is normal, when to call your surgeon, and when to call 911.</span>
               </span>
-              <ArrowRightIcon />
+              <ArrowRightIcon className="action-arrow" />
             </Link>
           </div>
         </section>

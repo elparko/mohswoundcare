@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import Page, { Box, Cite } from '../components/Page';
 import WhenToCall from '../components/WhenToCall';
 import SupplyChecklist from '../components/SupplyChecklist';
+import { DailyCareDiagram } from '../components/Diagrams';
 import { StitchesDiagram } from '../components/Art';
 
 const SUPPLIES = [
@@ -30,6 +31,7 @@ export default function Stitches() {
       breadcrumb="Stitches"
       lede="For wounds closed with stitches, also called sutures. This includes skin flaps, where nearby skin was moved to cover the wound."
       diagram={<StitchesDiagram />}
+      diagramCaption="Surgical thread with small knots along one side"
       woundGuide
       sections={SECTIONS}
       prev={{ to: '/first-48-hours', label: 'The first 48 hours' }}
@@ -53,6 +55,7 @@ export default function Stitches() {
 
       <h2 id="daily-care">Daily care, step by step</h2>
       <p>Start this after the first bandage comes off. Do it once a day.</p>
+      <DailyCareDiagram />
       <ol className="steps">
         <li>
           <strong>Wash your hands.</strong>

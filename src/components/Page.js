@@ -1,8 +1,8 @@
-import { createContext, useContext, useEffect } from 'react';
-import { Link, NavLink } from 'react-router-dom';
+import { createContext, useContext, useEffect, useRef, useState } from 'react';
+import { Link, NavLink, useLocation } from 'react-router-dom';
 import SOURCES from '../content/sources';
 import { LAST_REVIEWED, SITE_URL } from '../content/site';
-import { CheckIcon, ClipboardIcon, PrinterIcon } from './Art';
+import { CheckIcon, ChevronDownIcon, ClipboardIcon, PrinterIcon } from './Art';
 
 const WOUND_GUIDES = [
   { to: '/stitches', label: 'Stitches' },
@@ -77,6 +77,7 @@ export default function Page({
   breadcrumb,
   lede,
   diagram,
+  diagramCaption,
   woundGuide = false,
   sections = [],
   prev,
@@ -84,6 +85,41 @@ export default function Page({
   children,
 }) {
   useTitle(title);
+  const [tocOpen, setTocOpen] = useState(false);
+  const switcherRef = useRef(null);
+  const { pathname } = useLocation();
+  const [scrollCue, setScrollCue] = useState({ left: false, right: false });
+
+  useEffect(() => {
+    const el = switcherRef.current;
+    if (!el || !woundGuide) return undefined;
+
+    const updateCues = () => {
+      const maxScroll = el.scrollWidth - el.clientWidth;
+      setScrollCue({
+        left: el.scrollLeft > 4,
+        right: maxScroll > 4 && el.scrollLeft < maxScroll - 4,
+      });
+    };
+
+    const centerActive = () => {
+      const active = el.querySelector('a[aria-current="page"]');
+      if (active && el.scrollWidth > el.clientWidth) {
+        const targetLeft = active.offsetLeft - (el.clientWidth - active.offsetWidth) / 2;
+        el.scrollLeft = Math.max(0, Math.min(targetLeft, el.scrollWidth - el.clientWidth));
+      }
+      updateCues();
+    };
+
+    centerActive();
+    el.addEventListener('scroll', updateCues, { passive: true });
+    window.addEventListener('resize', centerActive, { passive: true });
+    return () => {
+      el.removeEventListener('scroll', updateCues);
+      window.removeEventListener('resize', centerActive);
+    };
+  }, [pathname, woundGuide]);
+
   const order = [];
   return (
     <CiteContext.Provider value={order}>
@@ -116,23 +152,32 @@ export default function Page({
         {woundGuide && (
           <nav className="wound-switcher no-print" aria-label="Switch wound type">
             <span className="wound-switcher-label">Compare or switch wound type:</span>
-            <div className="wound-switcher-links">
-              {WOUND_GUIDES.map((g) => (
-                <NavLink key={g.to} to={g.to} end>
-                  {g.label}
-                </NavLink>
-              ))}
+            <div
+              className={`wound-switcher-track${scrollCue.left ? ' fade-left' : ''}${scrollCue.right ? ' fade-right' : ''}`}
+            >
+              <div className="wound-switcher-links" ref={switcherRef}>
+                {WOUND_GUIDES.map((g) => (
+                  <NavLink key={g.to} to={g.to}>
+                    {g.label}
+                  </NavLink>
+                ))}
+              </div>
             </div>
           </nav>
         )}
 
         <header className="masthead">
           <div className="masthead-top">
-            <div>
+            <div className="masthead-copy">
               <h1>{title}</h1>
               {lede && <p className="lede">{lede}</p>}
             </div>
-            {diagram && <div className="masthead-diagram">{diagram}</div>}
+            {diagram && (
+              <figure className="masthead-diagram">
+                <div className="masthead-diagram-frame">{diagram}</div>
+                {diagramCaption && <figcaption>{diagramCaption}</figcaption>}
+              </figure>
+            )}
           </div>
           <div className="page-meta">
             <span>Last reviewed {LAST_REVIEWED}</span>
@@ -144,12 +189,26 @@ export default function Page({
         </header>
 
         {sections.length > 0 && (
-          <nav className="toc no-print" aria-label="On this page">
-            <span className="toc-label">Jump to a section:</span>
-            <ul>
+          <nav className={`toc no-print${tocOpen ? ' is-open' : ''}`} aria-label="On this page">
+            <div className="toc-head">
+              <span className="toc-label">Jump to a section:</span>
+              <button
+                type="button"
+                className="toc-toggle"
+                aria-expanded={tocOpen}
+                aria-controls="page-toc-list"
+                onClick={() => setTocOpen(!tocOpen)}
+              >
+                <span>Jump to a section ({sections.length})</span>
+                <ChevronDownIcon className="toc-chevron" />
+              </button>
+            </div>
+            <ul id="page-toc-list">
               {sections.map((section) => (
                 <li key={section.id}>
-                  <a href={`#${section.id}`}>{section.label}</a>
+                  <a href={`#${section.id}`} onClick={() => setTocOpen(false)}>
+                    {section.label}
+                  </a>
                 </li>
               ))}
             </ul>

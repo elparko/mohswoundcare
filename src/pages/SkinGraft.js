@@ -20,6 +20,7 @@ export default function SkinGraft() {
       breadcrumb="Skin graft"
       lede="For wounds covered with a patch of skin taken from another part of your body."
       diagram={<SkinGraftDiagram />}
+      diagramCaption="Padded bolster stitched flat over the graft"
       woundGuide
       sections={SECTIONS}
       prev={{ to: '/staples', label: 'Staples' }}
