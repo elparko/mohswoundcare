@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { Box, Cite } from './Page';
-import { AlertIcon, PhoneIcon } from './Art';
+import { AlertIcon, ArrowRightIcon, PhoneIcon } from './Art';
 
 export default function WhenToCall({ showLink = true }) {
   return (
@@ -26,15 +26,14 @@ export default function WhenToCall({ showLink = true }) {
             <Cite id="mp-anaphylaxis" />
           </li>
           <li>
-            Bleeding is heavy and firm pressure is not slowing it. Keep pressing while you call.{' '}
-            <Cite id="mp-bleeding" />{' '}
-          </li>{' '}
+            Bleeding is heavy and firm pressure is not slowing it. Keep pressing while you call.
+            <Cite id="mp-bleeding" />
+          </li>
           <li>
-            {' '}
-            You feel dizzy or faint, or your skin is pale, cool, and clammy. <Cite id="mp-shock" />{' '}
-          </li>{' '}
+            You feel dizzy or faint, or your skin is pale, cool, and clammy.
+            <Cite id="mp-shock" />
+          </li>
           <li>
-            {' '}
             Bleeding will not stop after two rounds of firm pressure for 20 minutes each, and you cannot reach your
             surgeon.
             <Cite id={['mp-bleeding', 'ummc-mohs', 'roswell-mohs']} />
@@ -68,7 +67,7 @@ export default function WhenToCall({ showLink = true }) {
             <Cite id={['aad-biopsy', 'roswell-mohs', 'bunick-2011-hemorrhagic']} />
           </li>
           <li>
-            The wound opens, gets bigger or deeper, or turns dark. Or the edge of a flap or graft lifts up.{' '}
+            The wound opens, gets bigger or deeper, or turns dark. Or the edge of a flap or graft lifts up.
             <Cite id={['mp-wound-closed', 'dartmouth-mohs-handbook', 'ummc-mohs', 'mp-flaps']} />
           </li>
           <li>
@@ -79,7 +78,10 @@ export default function WhenToCall({ showLink = true }) {
       </Box>
       {showLink && (
         <p>
-          <Link to="/warning-signs">What is normal, and more about infection</Link>
+          <Link to="/warning-signs" className="section-more-link">
+            <span>What is normal, and more about infection</span>
+            <ArrowRightIcon />
+          </Link>
         </p>
       )}
     </section>

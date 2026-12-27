@@ -1,13 +1,25 @@
 import { Link } from 'react-router-dom';
 import Page, { Box, Cite } from '../components/Page';
 import WhenToCall from '../components/WhenToCall';
+import BleedingTimer from '../components/BleedingTimer';
+import { AlertIcon, PhoneIcon } from '../components/Art';
+
+const SECTIONS = [
+  { id: 'clinic-bandage', label: 'First bandage' },
+  { id: 'bleeding', label: 'If it bleeds' },
+  { id: 'medicines', label: 'Usual medicines' },
+  { id: 'swelling', label: 'Swelling & bruising' },
+  { id: 'rest', label: 'Rest' },
+  { id: 'when-to-call', label: 'When to get help' },
+];
 
 export default function FirstDays() {
   return (
     <Page
       title="The first 48 hours"
-      eyebrow="Start here"
+      breadcrumb="First 48 hours"
       lede="What to do on the day of surgery and the next two days. This applies to every kind of Mohs wound."
+      sections={SECTIONS}
       next={{ to: '/#wound-type', label: 'Daily care for your type of wound' }}
     >
       <Box kind="summary" title="The short version">
@@ -22,7 +34,8 @@ export default function FirstDays() {
           <li>Swelling and bruising are normal. They are usually worst around day 2.</li>
         </ul>
       </Box>
-      <h2>The bandage from the clinic</h2>
+
+      <h2 id="clinic-bandage">The bandage from the clinic</h2>
       <p>
         You will go home with a thick bandage that presses on the wound. It lowers the chance of bleeding and swelling.
         Leave it on and keep it dry.
@@ -34,22 +47,24 @@ export default function FirstDays() {
         surgeon told you. When the bandage comes off, start the daily care for{' '}
         <Link to="/#wound-type">your type of wound</Link>.
       </p>
+
       <h2 id="bleeding">If the wound bleeds</h2>
       <p>
         Bleeding is most likely in the first 2 days.
         <Cite id={['bunick-2011-hemorrhagic', 'statpearls-mohs-complications']} /> A small spot of blood on the bandage
-        is normal. <Cite id="alberta-staples-healthwise" /> If blood soaks through the bandage or runs out from under
-        it:
+        is normal.
+        <Cite id="alberta-staples-healthwise" /> If blood soaks through the bandage or runs out from under it:
       </p>
-      <Box kind="danger" title="Call 911 right away if" headingLevel={3}>
-        {' '}
+
+      <Box kind="danger" title="Call 911 right away if" icon={<AlertIcon />} headingLevel={3}>
         <p>
-          {' '}
-          Bleeding is heavy and firm pressure is not slowing it. <Cite id="mp-bleeding" /> Or you feel dizzy or faint,
-          or your skin is pale, cool, and clammy. <Cite id="mp-shock" /> Keep pressing while you wait for help.{' '}
-        </p>{' '}
-      </Box>{' '}
-      <p>Otherwise, follow these steps:</p>{' '}
+          Bleeding is heavy and firm pressure is not slowing it.
+          <Cite id="mp-bleeding" /> Or you feel dizzy or faint, or your skin is pale, cool, and clammy.
+          <Cite id="mp-shock" /> Keep pressing while you wait for help.
+        </p>
+      </Box>
+
+      <p>Otherwise, follow these steps:</p>
       <ol className="steps">
         <li>
           <strong>Lie down or sit down.</strong>
@@ -77,15 +92,19 @@ export default function FirstDays() {
           <Cite id={['ummc-mohs', 'roswell-mohs', 'mp-bleeding']} />
         </li>
       </ol>
-      <Box kind="warn" title="A swelling that grows fast" headingLevel={3}>
+
+      <BleedingTimer />
+
+      <Box kind="warn" title="A swelling that grows fast" icon={<PhoneIcon />} headingLevel={3}>
         <p>
           Call your surgeon right away if a firm, painful lump grows quickly under the wound. This can be blood
-          collecting under the skin. It is most urgent near the eye or on the neck.{' '}
+          collecting under the skin. It is most urgent near the eye or on the neck.
           <Cite id={['bunick-2011-hemorrhagic', 'statpearls-mohs-complications']} /> If it is near your eye or on your
           neck, and you cannot reach your surgeon, go to the emergency room.
         </p>
       </Box>
-      <h2>Your usual medicines</h2>
+
+      <h2 id="medicines">Your usual medicines</h2>
       <p>
         If a doctor told you to take aspirin, including baby aspirin, warfarin (Coumadin), or clopidogrel (Plavix), keep
         taking it. Do this unless that doctor or your surgeon told you to stop. Guidelines for skin cancer surgery say
@@ -104,7 +123,8 @@ export default function FirstDays() {
         is OK.
         <Cite id={['ummc-mohs', 'roswell-mohs']} /> See <Link to="/pain">Pain</Link> for what to take instead.
       </p>
-      <h2>Swelling and bruising</h2>
+
+      <h2 id="swelling">Swelling and bruising</h2>
       <p>
         Swelling is usually worst about 2 days after surgery. It then slowly gets better over 1 to 2 weeks.
         <Cite id={['nebraska-mohs-aftercare', 'dartmouth-mohs-handbook']} />
@@ -128,13 +148,13 @@ export default function FirstDays() {
           <Cite id={['ummc-mohs', 'mp-flaps']} />
         </li>
       </ul>
-      <h2>Rest</h2>
+
+      <h2 id="rest">Rest</h2>
       <p>
         Plan to rest for the rest of the day of surgery. The first 48 hours matter most.
         <Cite id={['dartmouth-mohs-handbook', 'ucla-mohs-faq']} /> Do not bend over so your head goes below your waist.
-        Do not lift anything heavier than a gallon of milk, about 10 pounds, or exercise.{' '}
-        <Cite id={['ummc-mohs', 'dartmouth-mohs-handbook']} />
-        These can start bleeding and swelling.
+        Do not lift anything heavier than a gallon of milk, about 10 pounds, or exercise.
+        <Cite id={['ummc-mohs', 'dartmouth-mohs-handbook']} /> These can start bleeding and swelling.
         <Cite id="bunick-2011-hemorrhagic" /> For how long to keep this up, see <Link to="/daily-life">Daily life</Link>
         .
       </p>
@@ -143,6 +163,7 @@ export default function FirstDays() {
         as long as your surgeon says. Take care when putting in or taking out dentures.
         <Cite id="bunick-2011-hemorrhagic" />
       </p>
+
       <WhenToCall />
     </Page>
   );

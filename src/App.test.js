@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { AppRoutes } from './App';
 import SOURCES from './content/sources';
@@ -77,4 +77,34 @@ test('every source in the list is cited on some page', () => {
     unmount();
   }
   expect([...cited].sort()).toEqual(Object.keys(SOURCES).sort());
+});
+
+test('text size control switches document text size', () => {
+  renderAt('/');
+  const largeBtn = screen.getByRole('button', { name: /^large text size$/i });
+  fireEvent.click(largeBtn);
+  expect(document.documentElement.dataset.text).toBe('large');
+  expect(largeBtn).toHaveAttribute('aria-pressed', 'true');
+  fireEvent.click(screen.getByRole('button', { name: /^normal text size$/i }));
+  expect(document.documentElement.dataset.text).toBe('normal');
+});
+
+test('supply checklist lets patients check off items', () => {
+  renderAt('/stitches');
+  expect(screen.getByText(/0 of 6 ready/i)).toBeInTheDocument();
+  const paperTape = screen.getByLabelText(/paper tape/i);
+  fireEvent.click(paperTape);
+  expect(paperTape).toBeChecked();
+  expect(screen.getByText(/1 of 6 ready/i)).toBeInTheDocument();
+  fireEvent.click(screen.getByRole('button', { name: /clear checks/i }));
+  expect(screen.getByText(/0 of 6 ready/i)).toBeInTheDocument();
+});
+
+test('20-minute bleeding timer starts, pauses, and resets', () => {
+  renderAt('/first-48-hours');
+  expect(screen.getByText('20:00')).toBeInTheDocument();
+  fireEvent.click(screen.getByRole('button', { name: /start 20-minute timer/i }));
+  expect(screen.getByRole('button', { name: /pause timer/i })).toBeInTheDocument();
+  fireEvent.click(screen.getByRole('button', { name: /start over/i }));
+  expect(screen.getByRole('button', { name: /start 20-minute timer/i })).toBeInTheDocument();
 });

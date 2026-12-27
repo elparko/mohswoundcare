@@ -1,12 +1,21 @@
 import { Link } from 'react-router-dom';
 import Page, { Box, Cite } from '../components/Page';
 
+const SECTIONS = [
+  { id: 'activity', label: 'Exercise & lifting' },
+  { id: 'showering', label: 'Showering & swimming' },
+  { id: 'sleep', label: 'Sleep' },
+  { id: 'smoking', label: 'Smoking' },
+  { id: 'eating', label: 'Eating & drinking' },
+];
+
 export default function DailyLife() {
   return (
     <Page
       title="Daily life while you heal"
-      eyebrow="Everyday questions"
+      breadcrumb="Daily life"
       lede="Exercise, showering, sleep, smoking, and eating while your wound heals."
+      sections={SECTIONS}
       prev={{ to: '/scars-and-sun', label: 'Scars and sun' }}
       next={{ to: '/resources', label: 'Resources' }}
     >
@@ -23,7 +32,7 @@ export default function DailyLife() {
         </ul>
       </Box>
 
-      <h2>Exercise and activity</h2>
+      <h2 id="activity">Exercise and activity</h2>
       <p>
         The first 48 hours matter most. Plan to rest for the rest of the day of surgery.
         <Cite id="dartmouth-mohs-handbook" />
@@ -63,7 +72,7 @@ export default function DailyLife() {
         is. Follow theirs.
       </p>
 
-      <h2>Showering, baths, and swimming</h2>
+      <h2 id="showering">Showering, baths, and swimming</h2>
       <ul>
         <li>
           You can usually shower once the first bandage comes off, after 24 to 48 hours.
@@ -87,14 +96,14 @@ export default function DailyLife() {
         The care page for <Link to="/#wound-type">your type of wound</Link> has more detail.
       </p>
 
-      <h2>Sleep</h2>
+      <h2 id="sleep">Sleep</h2>
       <p>
         If the wound is on your head or face, sleep with your head raised on two pillows. If it is on an arm or leg,
         raise it above your heart when you can. This helps with swelling.
         <Cite id={['ummc-mohs', 'mp-flaps']} />
       </p>
 
-      <h2>Smoking</h2>
+      <h2 id="smoking">Smoking</h2>
       <p>
         Smoking slows healing. It raises the chance of infection, of the wound opening, and of skin at the edges dying.
         <Cite id="sorensen-2012-smoking-ma" /> After Mohs repairs with flaps or grafts, people who smoked had more
@@ -115,7 +124,7 @@ export default function DailyLife() {
         <Link to="/pain">Pain</Link> page.
       </p>
 
-      <h2>Eating and drinking</h2>
+      <h2 id="eating">Eating and drinking</h2>
       <ul>
         <li>
           Eat regular meals. Your body needs enough food to repair skin. Poor nutrition can slow healing and raise the
@@ -133,8 +142,9 @@ export default function DailyLife() {
         </li>
         <li>
           Most healthy people get enough fluid by drinking when they are thirsty. You do not need a set number of
-          glasses. <Cite id="nasem-water-2004" /> If you take water pills or have kidney or heart problems, ask your
-          doctor how much to drink.
+          glasses.
+          <Cite id="nasem-water-2004" /> If you take water pills or have kidney or heart problems, ask your doctor how
+          much to drink.
         </li>
         <li>
           If your doctor told you to limit fluids or salt, for example for heart failure, keep following that.

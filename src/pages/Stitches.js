@@ -1,13 +1,37 @@
 import { Link } from 'react-router-dom';
 import Page, { Box, Cite } from '../components/Page';
 import WhenToCall from '../components/WhenToCall';
+import SupplyChecklist from '../components/SupplyChecklist';
+import { StitchesDiagram } from '../components/Art';
+
+const SUPPLIES = [
+  'Mild soap, such as unscented Dove or Cetaphil',
+  'Cotton swabs (Q-tips)',
+  'Plain petroleum jelly, such as Vaseline',
+  'Non-stick pads, such as Telfa',
+  'Paper tape',
+  'Clean scissors',
+];
+
+const SECTIONS = [
+  { id: 'supplies', label: 'Supplies' },
+  { id: 'daily-care', label: 'Daily steps' },
+  { id: 'petroleum-jelly', label: 'Why petroleum jelly' },
+  { id: 'showering', label: 'Showering' },
+  { id: 'removal', label: 'Stitch removal' },
+  { id: 'timeline', label: 'What to expect' },
+  { id: 'when-to-call', label: 'When to get help' },
+];
 
 export default function Stitches() {
   return (
     <Page
       title="Caring for stitches"
-      eyebrow="Wound type 01"
+      breadcrumb="Stitches"
       lede="For wounds closed with stitches, also called sutures. This includes skin flaps, where nearby skin was moved to cover the wound."
+      diagram={<StitchesDiagram />}
+      woundGuide
+      sections={SECTIONS}
       prev={{ to: '/first-48-hours', label: 'The first 48 hours' }}
       next={{ to: '/warning-signs', label: 'Warning signs' }}
     >
@@ -24,17 +48,10 @@ export default function Stitches() {
         </ul>
       </Box>
 
-      <h2>What you need</h2>
-      <ul className="checklist">
-        <li>Mild soap, such as unscented Dove or Cetaphil</li>
-        <li>Cotton swabs (Q-tips)</li>
-        <li>Plain petroleum jelly, such as Vaseline</li>
-        <li>Non-stick pads, such as Telfa</li>
-        <li>Paper tape</li>
-        <li>Clean scissors</li>
-      </ul>
+      <h2 id="supplies">What you need</h2>
+      <SupplyChecklist items={SUPPLIES} />
 
-      <h2>Daily care, step by step</h2>
+      <h2 id="daily-care">Daily care, step by step</h2>
       <p>Start this after the first bandage comes off. Do it once a day.</p>
       <ol className="steps">
         <li>
@@ -73,7 +90,7 @@ export default function Stitches() {
         <Cite id="dartmouth-mohs-handbook" />
       </p>
 
-      <h2>Why plain petroleum jelly?</h2>
+      <h2 id="petroleum-jelly">Why plain petroleum jelly?</h2>
       <p>
         Petroleum jelly keeps the wound from drying out and forming a scab. Wounds with scabs take longer to heal.
         <Cite id={['aad-wound-care-scars', 'junker-2013-moist-healing']} />
@@ -86,12 +103,12 @@ export default function Stitches() {
         <Cite id={['sheth-2008-topical-antimicrobials', 'gette-1992-acd-antibiotics']} />
       </p>
       <p>
-        Some surgeons recommend Aquaphor, a petroleum jelly ointment with lanolin.{' '}
+        Some surgeons recommend Aquaphor, a petroleum jelly ointment with lanolin.
         <Cite id="diana-2019-lanolin-ointment" /> A few still recommend an antibiotic ointment.
         <Cite id="nijhawan-2013-emollient-survey" /> If your surgeon told you which one to use, use that one.
       </p>
 
-      <h2>Showering</h2>
+      <h2 id="showering">Showering</h2>
       <p>
         You can usually shower once the first bandage is off, after 24 to 48 hours. Let the water run gently over the
         wound. Do not aim the spray right at it. Pat dry, then do your daily care.
@@ -108,7 +125,7 @@ export default function Stitches() {
         <Cite id={['dartmouth-mohs-handbook', 'cleveland-incision-care']} />
       </p>
 
-      <h2>When stitches come out</h2>
+      <h2 id="removal">When stitches come out</h2>
       <p>
         Your surgeon will tell you when to come back. After Mohs surgery this is often 1 to 2 weeks, depending on where
         the wound is.
@@ -149,10 +166,10 @@ export default function Stitches() {
         </table>
       </div>
       <p>
-        Some stitches dissolve on their own and do not need to be removed. This can take a few weeks to a few months.{' '}
+        Some stitches dissolve on their own and do not need to be removed. This can take a few weeks to a few months.
         <Cite id="cleveland-incision-care" /> Sometimes a bit of thread pokes out of the scar. If that happens, call
-        your surgeon. <Cite id="dartmouth-mohs-handbook" /> Do not miss your removal visit. Stitches left in too long
-        can leave marks.
+        your surgeon.
+        <Cite id="dartmouth-mohs-handbook" /> Do not miss your removal visit. Stitches left in too long can leave marks.
         <Cite id="nebraska-mohs-aftercare" />
       </p>
 
@@ -168,12 +185,12 @@ export default function Stitches() {
         <Cite id={['wang-2019-smoking-mohs', 'goldminz-1991-smoking-flaps']} />
       </p>
 
-      <h2>What to expect</h2>
+      <h2 id="timeline">What to expect</h2>
       <ul className="timeline">
         <li>
           <span className="when">Days 1 to 2</span>
           <span>
-            Swelling, bruising, and some pain are normal.{' '}
+            Swelling, bruising, and some pain are normal.
             <Cite id={['acms-postop', 'firoz-2010', 'dartmouth-mohs-handbook']} /> Keep the first bandage on and dry.
             See <Link to="/first-48-hours">The first 48 hours</Link>.
           </span>

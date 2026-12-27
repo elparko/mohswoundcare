@@ -1,11 +1,20 @@
 import Page, { Box, Cite } from '../components/Page';
+import { AlertIcon } from '../components/Art';
+
+const SECTIONS = [
+  { id: 'scar-changes', label: 'How scars change' },
+  { id: 'what-helps', label: 'What helps a scar' },
+  { id: 'sun', label: 'Sun protection' },
+  { id: 'skin-checks', label: 'Skin checks' },
+];
 
 export default function ScarsAndSun() {
   return (
     <Page
       title="Scars, sun, and skin checks"
-      eyebrow="After healing"
+      breadcrumb="Scars and sun"
       lede="How your scar will change, what helps, and how to protect your skin from here on."
+      sections={SECTIONS}
       prev={{ to: '/pain', label: 'Pain' }}
       next={{ to: '/daily-life', label: 'Daily life' }}
     >
@@ -19,7 +28,7 @@ export default function ScarsAndSun() {
         </ul>
       </Box>
 
-      <h2>How your scar will change</h2>
+      <h2 id="scar-changes">How your scar will change</h2>
       <ul className="timeline">
         <li>
           <span className="when">First weeks</span>
@@ -48,7 +57,7 @@ export default function ScarsAndSun() {
         visit.
       </p>
 
-      <h2>What helps a scar</h2>
+      <h2 id="what-helps">What helps a scar</h2>
       <h3>Sunscreen</h3>
       <p>
         Once the wound has healed, put sunscreen on the scar. Sun can turn a new scar red or brown. Sunscreen can help
@@ -69,7 +78,7 @@ export default function ScarsAndSun() {
         <Cite id="shin-2012" /> If your surgeon suggests it, ask when to start and how often.
       </p>
 
-      <Box kind="warn" title="Do not use vitamin E" headingLevel={3}>
+      <Box kind="warn" title="Do not use vitamin E" icon={<AlertIcon />} headingLevel={3}>
         <p>
           In one study after skin cancer surgery, vitamin E did not help the scar in 9 of 10 cases. It sometimes made
           the scar look worse. One in 3 people got an itchy rash from it.
@@ -77,7 +86,7 @@ export default function ScarsAndSun() {
         </p>
       </Box>
 
-      <h2>Protecting your skin from the sun</h2>
+      <h2 id="sun">Protecting your skin from the sun</h2>
       <p>
         Sun protection after skin cancer can prevent new skin cancers.
         <Cite id={['aad-scc-after', 'aad-bcc-after']} /> You do not need to avoid the sun completely. You need to
@@ -121,7 +130,7 @@ export default function ScarsAndSun() {
         <Cite id="epa-uv-index" />
       </p>
 
-      <h2>Skin checks</h2>
+      <h2 id="skin-checks">Skin checks</h2>
       <p>
         After a first skin cancer, about 4 in 10 people get another one within 5 years. After more than one, about 8 in
         10 do.

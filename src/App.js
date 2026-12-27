@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { BrowserRouter, Routes, Route, Navigate, Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import './styles.css';
 import { LAST_REVIEWED } from './content/site';
+import { AlertIcon, BrandMark } from './components/Art';
 
 import Home from './pages/Home';
 import FirstDays from './pages/FirstDays';
@@ -47,9 +48,9 @@ const TOPICS = [
 ];
 
 const TEXT_SIZES = [
-  { value: 'normal', label: 'A', className: 'ts-1', name: 'Normal text' },
-  { value: 'large', label: 'A', className: 'ts-2', name: 'Large text' },
-  { value: 'largest', label: 'A', className: 'ts-3', name: 'Largest text' },
+  { value: 'normal', label: 'Normal', name: 'Normal text size' },
+  { value: 'large', label: 'Large', name: 'Large text size' },
+  { value: 'largest', label: 'Extra large', name: 'Extra large text size' },
 ];
 
 function readStoredSize() {
@@ -60,24 +61,25 @@ function readStoredSize() {
   }
 }
 
-function TextSize({ size, setSize, className }) {
+function TextSize({ size, setSize }) {
   return (
-    <div className={`text-size ${className}`} role="group" aria-label="Text size">
+    <div className="text-size" role="group" aria-label="Text size">
       <span className="text-size-label" aria-hidden="true">
-        Text size
+        Text size:
       </span>
-      {TEXT_SIZES.map((option) => (
-        <button
-          key={option.value}
-          type="button"
-          className={option.className}
-          aria-pressed={size === option.value}
-          aria-label={option.name}
-          onClick={() => setSize(option.value)}
-        >
-          {option.label}
-        </button>
-      ))}
+      <div className="text-size-group">
+        {TEXT_SIZES.map((option) => (
+          <button
+            key={option.value}
+            type="button"
+            aria-pressed={size === option.value}
+            aria-label={option.name}
+            onClick={() => setSize(option.value)}
+          >
+            {option.label}
+          </button>
+        ))}
+      </div>
     </div>
   );
 }
@@ -105,52 +107,62 @@ function Header() {
   );
 
   return (
-    <header className="site-header">
+    <>
       <a className="skip-link" href="#main">
         Skip to main content
       </a>
-      <div className="wrap header-bar">
-        <Link to="/" className="wordmark" aria-label="Mohs Wound Care, home">
-          <span className="wordmark-name">Mohs Wound Care</span>
-          <span className="wordmark-tag">Aftercare, step by step</span>
-        </Link>
-        <div className="header-tools">
-          <TextSize size={size} setSize={setSize} className="text-size-bar" />
-          <button
-            type="button"
-            className="menu-button"
-            aria-expanded={open}
-            aria-controls="site-nav"
-            onClick={() => setOpen(!open)}
-          >
-            {open ? 'Close menu' : 'Menu'}
-          </button>
+      <div className="utility-bar">
+        <div className="wrap utility-inner">
+          <p className="utility-note">Always follow your surgeon's own instructions if they differ from this guide.</p>
+          <TextSize size={size} setSize={setSize} />
         </div>
       </div>
-      <div className="wrap">
-        <hr className="rule" />
-      </div>
-      <nav id="site-nav" className={`site-nav${open ? ' open' : ''}`} aria-label="Main">
-        <div className="wrap">
-          <TextSize size={size} setSize={setSize} className="text-size-menu" />
-          <ul>
-            {item({ to: '/', label: 'Home' })}
-            {item({ to: '/first-48-hours', label: 'First 48 hours' })}
-            <li className="desktop-only">
-              <Link to="/#wound-type">Wound types</Link>
-            </li>
-            <li className="nav-group-label" aria-hidden="true">
-              How was your wound closed?
-            </li>
-            {WOUND_TYPES.map((link) => item(link, 'mobile-only'))}
-            <li className="nav-group-label" aria-hidden="true">
-              Other topics
-            </li>
-            {TOPICS.map((link) => item(link))}
-          </ul>
+      <header className="site-header">
+        <div className="wrap header-bar">
+          <Link to="/" className="wordmark" aria-label="Mohs Wound Care, home">
+            <BrandMark />
+            <span className="wordmark-text">
+              <span className="wordmark-name">Mohs Wound Care</span>
+              <span className="wordmark-tag">Home care after surgery</span>
+            </span>
+          </Link>
+          <div className="header-actions">
+            <Link to="/warning-signs" className="urgent-pill">
+              <AlertIcon />
+              <span>When to call</span>
+            </Link>
+            <button
+              type="button"
+              className="menu-button"
+              aria-expanded={open}
+              aria-controls="site-nav"
+              onClick={() => setOpen(!open)}
+            >
+              {open ? 'Close menu' : 'Menu'}
+            </button>
+          </div>
         </div>
-      </nav>
-    </header>
+        <nav id="site-nav" className={`site-nav${open ? ' open' : ''}`} aria-label="Main">
+          <div className="wrap">
+            <ul>
+              {item({ to: '/', label: 'Home' })}
+              {item({ to: '/first-48-hours', label: 'First 48 hours' })}
+              <li className="desktop-only">
+                <Link to="/#wound-type">Wound types</Link>
+              </li>
+              <li className="nav-group-label" aria-hidden="true">
+                Wound care by closure type
+              </li>
+              {WOUND_TYPES.map((link) => item(link, 'mobile-only'))}
+              <li className="nav-group-label" aria-hidden="true">
+                More recovery guides
+              </li>
+              {TOPICS.map((link) => item(link))}
+            </ul>
+          </div>
+        </nav>
+      </header>
+    </>
   );
 }
 
@@ -158,19 +170,18 @@ function Footer() {
   return (
     <footer className="site-footer">
       <div className="wrap">
-        <div className="footer-row">
+        <div className="footer-grid">
           <div>
-            <p className="footer-emergency">Medical emergency? Call 911.</p>
+            <p className="footer-emergency">Medical emergency? Call 911 right away.</p>
             <p className="footer-note">
-              For questions about your own wound, call your surgeon's office. The number is on the papers you got after
-              surgery. This site gives general information. If it differs from what your surgeon told you, follow your
-              surgeon.
+              For questions about your own wound, call your surgeon's office using the number on your surgery papers.
+              This site offers general guidance only—if it differs from what your surgeon told you, follow your surgeon.
             </p>
           </div>
         </div>
         <p className="footer-meta">
           Written by Parker Smith, medical student. Not yet reviewed by a doctor. Last reviewed {LAST_REVIEWED}. No ads,
-          no sponsors.
+          no sponsors, no tracking.
           <br />
           <Link to="/about#author">About the author</Link> · <Link to="/about#sources">How sources are chosen</Link> ·{' '}
           <Link to="/about#privacy">Privacy</Link> · <Link to="/about#contact">Report a mistake</Link> · ©{' '}

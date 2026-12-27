@@ -1,1 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><rect width="48" height="48" fill="#141414"/><text x="24" y="34" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="30" font-weight="600" fill="#ffffff">M</text><rect x="8" y="40" width="10" height="3" fill="#8f6bbf"/><rect x="18" y="40" width="22" height="3" fill="#ffffff"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+  <rect width="48" height="48" rx="12" fill="#1A5647" />
+  <rect x="20" y="10" width="8" height="28" rx="3" fill="#F6F3EC" />
+  <rect x="10" y="20" width="28" height="8" rx="3" fill="#F6F3EC" />
+</svg>

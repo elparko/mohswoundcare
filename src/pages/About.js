@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { useTitle } from '../components/Page';
 import ContactForm from '../components/ContactForm';
 import { LAST_REVIEWED } from '../content/site';
@@ -6,9 +7,13 @@ export default function About() {
   useTitle('About this site');
   return (
     <article className="article">
+      <nav className="breadcrumb no-print" aria-label="Breadcrumb">
+        <Link to="/">Home</Link>
+        <span aria-hidden="true">/</span>
+        <span>About this site</span>
+      </nav>
+
       <header className="masthead">
-        <span className="eyebrow">About</span>
-        <hr className="rule" />
         <h1>About this site</h1>
         <p className="lede">Who wrote it, where the information comes from, and how to reach me.</p>
       </header>

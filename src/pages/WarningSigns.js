@@ -2,23 +2,32 @@ import { Link } from 'react-router-dom';
 import Page, { Box, Cite } from '../components/Page';
 import WhenToCall from '../components/WhenToCall';
 
+const SECTIONS = [
+  { id: 'when-to-call', label: 'When to get help' },
+  { id: 'normal', label: 'What is normal' },
+  { id: 'how-common', label: 'How common is infection' },
+  { id: 'infection-signs', label: 'Signs of infection' },
+  { id: 'antibiotics', label: 'Antibiotics' },
+];
+
 export default function WarningSigns() {
   return (
     <Page
       title="Warning signs and infection"
-      eyebrow="When to get help"
+      breadcrumb="Warning signs"
       lede="What is normal while you heal, what is not, and who to call."
+      sections={SECTIONS}
       prev={{ to: '/first-48-hours', label: 'The first 48 hours' }}
       next={{ to: '/pain', label: 'Pain' }}
     >
       <WhenToCall showLink={false} />
 
-      <h2>What is normal</h2>
+      <h2 id="normal">What is normal</h2>
       <p>
         Some discomfort, redness, and swelling after surgery are expected. They should slowly get better.
         <Cite id="acms-postop" />
       </p>
-      <Box kind="note" title="These are usually normal" headingLevel={3}>
+      <Box kind="normal" title="These are usually normal" headingLevel={3}>
         <ul>
           <li>
             Pain that is worst on the day of surgery and gets a little better each day.
@@ -37,7 +46,7 @@ export default function WarningSigns() {
             <Cite id={['mp-normal-incision', 'roswell-mohs']} />
           </li>
           <li>
-            A little oozing of blood that stops when you press on it.{' '}
+            A little oozing of blood that stops when you press on it.
             <Cite id={['bunick-2011-hemorrhagic', 'aad-biopsy']} />
           </li>
           <li>
@@ -52,7 +61,7 @@ export default function WarningSigns() {
         <Cite id={['mp-ssi', 'firoz-2010']} />
       </p>
 
-      <h2>How common is infection?</h2>
+      <h2 id="how-common">How common is infection?</h2>
       <p>
         Infection after Mohs surgery is uncommon. In large studies, about 1 in 100 patients or fewer got one.
         <Cite id={['rogers-2010', 'alam-2013']} />
@@ -81,7 +90,7 @@ export default function WarningSigns() {
         <Cite id="cc-ssi" /> Look at your wound every day when you change the bandage.
       </p>
 
-      <h2>Signs of infection</h2>
+      <h2 id="infection-signs">Signs of infection</h2>
       <ul>
         <li>
           Redness, swelling, warmth, or pain that spreads or gets worse after the first 2 days.
@@ -100,12 +109,13 @@ export default function WarningSigns() {
           <Cite id="mp-lymphangitis" />
         </li>
         <li>
-          The wound gets bigger or deeper, or opens up. <Cite id={['mp-wound-closed', 'bunick-2011-hemorrhagic']} />
+          The wound gets bigger or deeper, or opens up.
+          <Cite id={['mp-wound-closed', 'bunick-2011-hemorrhagic']} />
         </li>
       </ul>
       <p>If you notice any of these, call your surgeon's office the same day. See the lists at the top of this page.</p>
 
-      <h2>Do I need antibiotics?</h2>
+      <h2 id="antibiotics">Do I need antibiotics?</h2>
       <p>
         Most people do not need antibiotic pills after Mohs surgery.
         <Cite id={['rogers-2010', 'asps-measures', 'wright-2008']} /> Your surgeon may prescribe them in some cases.
@@ -117,8 +127,8 @@ export default function WarningSigns() {
         <Cite id="cdc-antibiotics" />
       </p>
       <p>
-        You also do not need antibiotic ointment, unless your surgeon prescribes it. <Cite id="smack-1996" /> See the
-        care page for <Link to="/#wound-type">your type of wound</Link>.
+        You also do not need antibiotic ointment, unless your surgeon prescribes it.
+        <Cite id="smack-1996" /> See the care page for <Link to="/#wound-type">your type of wound</Link>.
       </p>
     </Page>
   );

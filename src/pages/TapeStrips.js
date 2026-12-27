@@ -1,13 +1,26 @@
 import { Link } from 'react-router-dom';
 import Page, { Box, Cite } from '../components/Page';
 import WhenToCall from '../components/WhenToCall';
+import { TapeStripsDiagram } from '../components/Art';
+
+const SECTIONS = [
+  { id: 'leave-strips', label: 'Leaving strips on' },
+  { id: 'showering', label: 'Showering' },
+  { id: 'avoid', label: 'What to avoid' },
+  { id: 'curling', label: 'Curling & removal' },
+  { id: 'timeline', label: 'What to expect' },
+  { id: 'when-to-call', label: 'When to get help' },
+];
 
 export default function TapeStrips() {
   return (
     <Page
       title="Caring for tape strips"
-      eyebrow="Wound type 02"
+      breadcrumb="Tape strips"
       lede="For wounds closed with thin strips of paper tape, often called Steri-Strips. There may also be stitches under the skin that dissolve on their own."
+      diagram={<TapeStripsDiagram />}
+      woundGuide
+      sections={SECTIONS}
       prev={{ to: '/stitches', label: 'Stitches' }}
       next={{ to: '/warning-signs', label: 'Warning signs' }}
     >
@@ -24,7 +37,7 @@ export default function TapeStrips() {
         </ul>
       </Box>
 
-      <h2>Leave the strips in place</h2>
+      <h2 id="leave-strips">Leave the strips in place</h2>
       <p>
         The strips help hold the edges of the wound together while it heals. Leave them alone. They usually fall off on
         their own within about 2 weeks.
@@ -35,7 +48,7 @@ export default function TapeStrips() {
         <Cite id="cleveland-incision-care" />
       </p>
 
-      <h2>Showering</h2>
+      <h2 id="showering">Showering</h2>
       <ol className="steps">
         <li>
           <strong>Wait until the first bandage is off.</strong>
@@ -60,7 +73,7 @@ export default function TapeStrips() {
         <Cite id={['mp-wound-closed', 'cleveland-incision-care']} />
       </p>
 
-      <h2>Things to avoid</h2>
+      <h2 id="avoid">Things to avoid</h2>
       <ul>
         <li>
           Do not put lotion, cream, powder, or makeup on the strips or the wound, unless your surgeon tells you to.
@@ -76,7 +89,7 @@ export default function TapeStrips() {
         </li>
       </ul>
 
-      <h2>If the ends curl up</h2>
+      <h2 id="curling">If the ends curl up</h2>
       <p>
         It is normal for the ends of the strips to start lifting after a few days. Trim the loose ends with clean
         scissors. Leave the part that is still stuck down.
@@ -98,12 +111,12 @@ export default function TapeStrips() {
         <Link to="/daily-life">Daily life</Link> for more.
       </p>
 
-      <h2>What to expect</h2>
+      <h2 id="timeline">What to expect</h2>
       <ul className="timeline">
         <li>
           <span className="when">Days 1 to 2</span>
           <span>
-            Swelling, bruising, and some pain are normal.{' '}
+            Swelling, bruising, and some pain are normal.
             <Cite id={['acms-postop', 'firoz-2010', 'dartmouth-mohs-handbook']} /> Keep the first bandage on and dry.
           </span>
         </li>

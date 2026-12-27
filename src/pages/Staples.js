@@ -1,13 +1,35 @@
 import { Link } from 'react-router-dom';
 import Page, { Box, Cite } from '../components/Page';
 import WhenToCall from '../components/WhenToCall';
+import SupplyChecklist from '../components/SupplyChecklist';
+import { StaplesDiagram } from '../components/Art';
+
+const SUPPLIES = [
+  'Mild soap',
+  'Cotton swabs (Q-tips)',
+  'Plain petroleum jelly, such as Vaseline',
+  'Non-stick pads, such as Telfa',
+  'Paper tape',
+];
+
+const SECTIONS = [
+  { id: 'supplies', label: 'Supplies' },
+  { id: 'daily-care', label: 'Daily steps' },
+  { id: 'showering', label: 'Showering' },
+  { id: 'removal', label: 'Staple removal' },
+  { id: 'timeline', label: 'What to expect' },
+  { id: 'when-to-call', label: 'When to get help' },
+];
 
 export default function Staples() {
   return (
     <Page
       title="Caring for staples"
-      eyebrow="Wound type 03"
+      breadcrumb="Staples"
       lede="For wounds closed with small metal staples. There may also be stitches deeper down that dissolve on their own."
+      diagram={<StaplesDiagram />}
+      woundGuide
+      sections={SECTIONS}
       prev={{ to: '/tape-strips', label: 'Tape strips' }}
       next={{ to: '/warning-signs', label: 'Warning signs' }}
     >
@@ -24,16 +46,10 @@ export default function Staples() {
         </ul>
       </Box>
 
-      <h2>What you need</h2>
-      <ul className="checklist">
-        <li>Mild soap</li>
-        <li>Cotton swabs (Q-tips)</li>
-        <li>Plain petroleum jelly, such as Vaseline</li>
-        <li>Non-stick pads, such as Telfa</li>
-        <li>Paper tape</li>
-      </ul>
+      <h2 id="supplies">What you need</h2>
+      <SupplyChecklist items={SUPPLIES} />
 
-      <h2>Daily care, step by step</h2>
+      <h2 id="daily-care">Daily care, step by step</h2>
       <p>Start after the first 24 to 48 hours, unless your surgeon told you something different.</p>
       <ol className="steps">
         <li>
@@ -42,7 +58,8 @@ export default function Staples() {
         <li>
           <strong>Clean around the staples.</strong>
           Gently wash with clean water or mild soap and water. Do not use hydrogen peroxide or rubbing alcohol. They can
-          slow healing. <Cite id={['alberta-staples-healthwise', 'cleveland-incision-care']} />
+          slow healing.
+          <Cite id={['alberta-staples-healthwise', 'cleveland-incision-care']} />
         </li>
         <li>
           <strong>Pat dry.</strong>
@@ -67,7 +84,7 @@ export default function Staples() {
         <Cite id="smack-1996" />
       </p>
 
-      <h2>Showering</h2>
+      <h2 id="showering">Showering</h2>
       <p>
         After the first 24 to 48 hours you can usually shower, if your surgeon says it is OK. Let water run gently over
         the area and pat it dry.
@@ -80,14 +97,14 @@ export default function Staples() {
         <Cite id={['alberta-staples-healthwise', 'mp-wound-closed']} />
       </p>
 
-      <h2>Getting the staples out</h2>
+      <h2 id="removal">Getting the staples out</h2>
       <p>
         Never try to take staples out yourself. Your surgeon's office will remove them, usually in 7 to 14 days. On the
         scalp, it is often 7 to 10 days.
         <Cite id={['alberta-staples-healthwise', 'statpearls-facial-laceration']} />
       </p>
       <p>
-        Go to your removal visit on time. Staples left in too long can leave small marks along the scar.{' '}
+        Go to your removal visit on time. Staples left in too long can leave small marks along the scar.
         <Cite id={['statpearls-facial-laceration', 'nebraska-mohs-aftercare']} />
       </p>
 
@@ -99,7 +116,7 @@ export default function Staples() {
         <Link to="/daily-life">Daily life</Link>.
       </p>
 
-      <h2>What to expect</h2>
+      <h2 id="timeline">What to expect</h2>
       <ul className="timeline">
         <li>
           <span className="when">Days 1 to 2</span>

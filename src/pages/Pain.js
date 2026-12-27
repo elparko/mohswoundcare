@@ -2,12 +2,22 @@ import { Link } from 'react-router-dom';
 import Page, { Box, Cite } from '../components/Page';
 import { AlertIcon } from '../components/Art';
 
+const SECTIONS = [
+  { id: 'expect', label: 'What to expect' },
+  { id: 'acetaminophen', label: 'Acetaminophen (Tylenol)' },
+  { id: 'ibuprofen', label: 'Ibuprofen safety' },
+  { id: 'aspirin', label: 'Aspirin' },
+  { id: 'opioids', label: 'Prescription pills' },
+  { id: 'without-medicine', label: 'Ice & elevation' },
+];
+
 export default function Pain() {
   return (
     <Page
       title="Pain after Mohs surgery"
-      eyebrow="Comfort"
+      breadcrumb="Pain"
       lede="What to expect, which medicines to use, and how much is safe."
+      sections={SECTIONS}
       prev={{ to: '/warning-signs', label: 'Warning signs' }}
       next={{ to: '/scars-and-sun', label: 'Scars and sun' }}
     >
@@ -24,7 +34,7 @@ export default function Pain() {
         </ul>
       </Box>
 
-      <h2>What to expect</h2>
+      <h2 id="expect">What to expect</h2>
       <p>
         Pain is usually worst on the day of surgery. It then gets better each day after that. About half of patients
         take any pain medicine on the day of surgery, and fewer each day after.
@@ -36,7 +46,7 @@ export default function Pain() {
         <Cite id={['firoz-2010', 'chen-2015']} />
       </p>
 
-      <h2>Acetaminophen (Tylenol): start here</h2>
+      <h2 id="acetaminophen">Acetaminophen (Tylenol): start here</h2>
       <p>
         For most people, acetaminophen is the first choice. Ibuprofen has more risks for older adults.
         <Cite id={['mclawhorn-2020', 'beers-2023', 'dailymed-advil']} /> Follow the label, and never take more than the
@@ -71,7 +81,7 @@ export default function Pain() {
           </tbody>
         </table>
       </div>
-      <Box kind="warn" title="Acetaminophen safety" headingLevel={3}>
+      <Box kind="warn" title="Acetaminophen safety" icon={<AlertIcon />} headingLevel={3}>
         <ul>
           <li>
             Many prescription pain pills and cold and flu medicines also contain acetaminophen. Count them toward your
@@ -86,7 +96,7 @@ export default function Pain() {
         </ul>
       </Box>
 
-      <h2>Adding ibuprofen, if it is safe for you</h2>
+      <h2 id="ibuprofen">Adding ibuprofen, if it is safe for you</h2>
       <p>
         In a study of Mohs patients, acetaminophen and ibuprofen together worked better than acetaminophen alone. They
         also worked better than acetaminophen with codeine.
@@ -200,7 +210,7 @@ export default function Pain() {
         </li>
       </ul>
 
-      <h2>Aspirin</h2>
+      <h2 id="aspirin">Aspirin</h2>
       <p>
         Some people take aspirin, including baby aspirin, for the heart, a stent, a stroke, or a blood clot. If a doctor
         told you to take it, keep taking it. Do not stop unless that doctor or your surgeon tells you to. Stopping it
@@ -212,7 +222,7 @@ export default function Pain() {
         <Cite id={['ummc-mohs', 'roswell-mohs']} />
       </p>
 
-      <h2>Prescription pain pills</h2>
+      <h2 id="opioids">Prescription pain pills</h2>
       <p>
         Most people do not need opioid pain pills, sometimes called narcotics, after Mohs surgery. Acetaminophen, with
         or without ibuprofen, is usually enough.
@@ -220,11 +230,11 @@ export default function Pain() {
       </p>
       <p>
         If you are prescribed one, take it exactly as directed. Some of these pills also contain acetaminophen. Check
-        the label or ask your pharmacist, and count it toward your daily limit.{' '}
+        the label or ask your pharmacist, and count it toward your daily limit.
         <Cite id={['fda-acetaminophen', 'dailymed-tylenol-es']} />
       </p>
 
-      <h2>Without medicine</h2>
+      <h2 id="without-medicine">Without medicine</h2>
       <ul>
         <li>
           <strong>Ice:</strong> In the first day or two, wrap an ice pack in a towel. Hold it near the bandage for 15 to
@@ -247,7 +257,7 @@ export default function Pain() {
       <p>
         Call your surgeon's office if your pain gets worse after the first 2 days. Also call if your pain medicine does
         not help.
-        <Cite id={['firoz-2010', 'mp-flaps']} /> If you still need pain medicine after 10 days, ask your doctor.{' '}
+        <Cite id={['firoz-2010', 'mp-flaps']} /> If you still need pain medicine after 10 days, ask your doctor.
         <Cite id={['dailymed-tylenol-es', 'dailymed-advil']} /> See <Link to="/warning-signs">Warning signs</Link>.
       </p>
     </Page>

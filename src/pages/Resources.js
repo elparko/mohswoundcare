@@ -92,7 +92,7 @@ export default function Resources() {
   return (
     <Page
       title="Resources"
-      eyebrow="Learn more"
+      breadcrumb="Resources"
       lede="Trusted places to learn more, from medical societies and U.S. government health agencies."
       prev={{ to: '/daily-life', label: 'Daily life' }}
       next={{ to: '/about', label: 'About this site' }}

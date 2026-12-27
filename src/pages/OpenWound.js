@@ -1,20 +1,44 @@
 import { Link } from 'react-router-dom';
 import Page, { Box, Cite } from '../components/Page';
 import WhenToCall from '../components/WhenToCall';
+import SupplyChecklist from '../components/SupplyChecklist';
+import { OpenWoundDiagram, PhoneIcon } from '../components/Art';
+
+const SUPPLIES = [
+  'Mild soap',
+  'Cotton swabs (Q-tips) and gauze',
+  'Plain petroleum jelly, such as Vaseline',
+  'Non-stick pads, such as Telfa',
+  'Paper tape',
+  'Clean scissors',
+];
+
+const SECTIONS = [
+  { id: 'how-it-heals', label: 'How it heals' },
+  { id: 'supplies', label: 'Supplies' },
+  { id: 'daily-care', label: 'Daily steps' },
+  { id: 'showering', label: 'Showering' },
+  { id: 'how-long', label: 'Healing time' },
+  { id: 'what-you-see', label: 'Normal vs call' },
+  { id: 'when-to-call', label: 'When to get help' },
+];
 
 export default function OpenWound() {
   return (
     <Page
       title="Caring for a wound left open to heal"
-      eyebrow="Wound type 05"
+      breadcrumb="Left open to heal"
       lede="For wounds with no stitches, left to fill in and close on their own. Doctors call this healing by second intention."
+      diagram={<OpenWoundDiagram />}
+      woundGuide
+      sections={SECTIONS}
       prev={{ to: '/skin-graft', label: 'Skin graft' }}
       next={{ to: '/warning-signs', label: 'Warning signs' }}
     >
       <Box kind="summary" title="The short version">
         <ul>
           <li>
-            First, leave the clinic bandage on and dry for 24 to 48 hours.{' '}
+            First, leave the clinic bandage on and dry for 24 to 48 hours.
             <Cite id={['ummc-mohs', 'dartmouth-mohs-handbook']} /> See{' '}
             <Link to="/first-48-hours">The first 48 hours</Link>.
           </li>
@@ -24,7 +48,7 @@ export default function OpenWound() {
         </ul>
       </Box>
 
-      <h2>How an open wound heals</h2>
+      <h2 id="how-it-heals">How an open wound heals</h2>
       <p>
         An open wound heals from the bottom up. First, red, bumpy new tissue fills it in. Then new skin grows in from
         the edges, and the wound pulls in and gets smaller.
@@ -41,17 +65,10 @@ export default function OpenWound() {
         <Cite id="statpearls-mohs-periop" />
       </p>
 
-      <h2>What you need</h2>
-      <ul className="checklist">
-        <li>Mild soap</li>
-        <li>Cotton swabs (Q-tips) and gauze</li>
-        <li>Plain petroleum jelly, such as Vaseline</li>
-        <li>Non-stick pads, such as Telfa</li>
-        <li>Paper tape</li>
-        <li>Clean scissors</li>
-      </ul>
+      <h2 id="supplies">What you need</h2>
+      <SupplyChecklist items={SUPPLIES} />
 
-      <h2>Daily care, step by step</h2>
+      <h2 id="daily-care">Daily care, step by step</h2>
       <p>Start after the first bandage comes off. Do it once a day.</p>
       <ol className="steps">
         <li>
@@ -93,14 +110,16 @@ export default function OpenWound() {
         <Cite id={['roswell-mohs', 'gil-lianes-2025-sih-review']} /> Follow your surgeon's plan.
       </p>
 
-      <h2>Showering</h2>
+      <h2 id="showering">Showering</h2>
       <p>
         You can usually shower once the first bandage is off. Let water run gently over the wound, pat dry, then do your
-        daily care. <Cite id="dartmouth-mohs-handbook" /> Do not soak the wound in a bath, hot tub, or pool until your
-        surgeon says it has healed. Soaking can make the wound open up or get infected. <Cite id="mp-wound-closed" />
+        daily care.
+        <Cite id="dartmouth-mohs-handbook" /> Do not soak the wound in a bath, hot tub, or pool until your surgeon says
+        it has healed. Soaking can make the wound open up or get infected.
+        <Cite id="mp-wound-closed" />
       </p>
 
-      <h2>How long it takes</h2>
+      <h2 id="how-long">How long it takes</h2>
       <p>The time depends on how big and deep the wound is, and where it is.</p>
       <div className="table-scroll">
         <table>
@@ -146,10 +165,9 @@ export default function OpenWound() {
         Keep doing your daily care until new skin covers the whole wound. Your surgeon will check how it is healing.
       </p>
 
-      <h2>What you may see</h2>
+      <h2 id="what-you-see">What you may see</h2>
       <div className="compare">
-        <div className="box note">
-          <h3>Usually normal</h3>
+        <Box kind="normal" title="Usually normal" headingLevel={3}>
           <ul>
             <li>
               Red, bumpy tissue filling in the wound from the bottom. This is new tissue called granulation tissue.
@@ -165,9 +183,8 @@ export default function OpenWound() {
               <Cite id="metrolina-sih" />
             </li>
           </ul>
-        </div>
-        <div className="box warn">
-          <h3>Call your surgeon</h3>
+        </Box>
+        <Box kind="warn" title="Call your surgeon" icon={<PhoneIcon />} headingLevel={3}>
           <ul>
             <li>
               Thick, cloudy fluid, or pus.
@@ -182,7 +199,7 @@ export default function OpenWound() {
               <Cite id="mp-wound-closed" />
             </li>
           </ul>
-        </div>
+        </Box>
       </div>
 
       <h2>What to expect</h2>
@@ -190,9 +207,8 @@ export default function OpenWound() {
         <li>
           <span className="when">Days 1 to 2</span>
           <span>
-            {' '}
-            Keep the first bandage on and dry. Some swelling and bruising are normal.{' '}
-            <Cite id={['ummc-mohs', 'roswell-mohs', 'dartmouth-mohs-handbook']} />{' '}
+            Keep the first bandage on and dry. Some swelling and bruising are normal.
+            <Cite id={['ummc-mohs', 'roswell-mohs', 'dartmouth-mohs-handbook']} />
           </span>
         </li>
         <li>

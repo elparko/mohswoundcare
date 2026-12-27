@@ -1,13 +1,27 @@
 import { Link } from 'react-router-dom';
 import Page, { Box, Cite } from '../components/Page';
 import WhenToCall from '../components/WhenToCall';
+import { SkinGraftDiagram } from '../components/Art';
+
+const SECTIONS = [
+  { id: 'what-it-is', label: 'What a graft is' },
+  { id: 'bolster', label: 'The bolster' },
+  { id: 'protect', label: 'Protecting the graft' },
+  { id: 'donor-site', label: 'Where skin came from' },
+  { id: 'after-bolster', label: 'After bolster removal' },
+  { id: 'timeline', label: 'What to expect' },
+  { id: 'when-to-call', label: 'When to get help' },
+];
 
 export default function SkinGraft() {
   return (
     <Page
       title="Caring for a skin graft"
-      eyebrow="Wound type 04"
+      breadcrumb="Skin graft"
       lede="For wounds covered with a patch of skin taken from another part of your body."
+      diagram={<SkinGraftDiagram />}
+      woundGuide
+      sections={SECTIONS}
       prev={{ to: '/staples', label: 'Staples' }}
       next={{ to: '/warning-signs', label: 'Warning signs' }}
     >
@@ -23,7 +37,7 @@ export default function SkinGraft() {
         </ul>
       </Box>
 
-      <h2>What a skin graft is</h2>
+      <h2 id="what-it-is">What a skin graft is</h2>
       <p>
         Your surgeon took a piece of skin from another spot and sewed it over the wound. Common spots are in front of or
         behind the ear, above the collarbone, or the inner arm.
@@ -35,7 +49,7 @@ export default function SkinGraft() {
         <Cite id="statpearls-skin-grafting" />
       </p>
 
-      <h2>The padded dressing (bolster)</h2>
+      <h2 id="bolster">The padded dressing (bolster)</h2>
       <p>
         Your surgeon may have stitched a padded dressing, called a bolster, on top of the graft. It holds the graft
         tight against the wound.
@@ -62,7 +76,7 @@ export default function SkinGraft() {
         <Cite id={['langtry-1998-no-bolster', 'armstrong-2022-no-bolster']} /> Follow the instructions you were given.
       </p>
 
-      <h2>Protect the graft</h2>
+      <h2 id="protect">Protect the graft</h2>
       <ul>
         <li>
           Try not to bump, rub, or stretch the area.
@@ -87,21 +101,23 @@ export default function SkinGraft() {
         </li>
       </ul>
 
-      <h2>The spot the skin came from</h2>
+      <h2 id="donor-site">The spot the skin came from</h2>
       <p>
-        The place where the skin was taken is usually closed with stitches. <Cite id="statpearls-ftsg" /> Follow your
-        surgeon's instructions for its bandage. Some surgeons leave that bandage on for 4 to 7 days. Others have you
-        take it off after 2 days and care for it like <Link to="/stitches">other stitches</Link>.{' '}
+        The place where the skin was taken is usually closed with stitches.
+        <Cite id="statpearls-ftsg" /> Follow your surgeon's instructions for its bandage. Some surgeons leave that
+        bandage on for 4 to 7 days. Others have you take it off after 2 days and care for it like{' '}
+        <Link to="/stitches">other stitches</Link>.
         <Cite id={['mp-flaps', 'mskcc-ftsg-patient']} /> This spot can hurt more than the graft itself.
         <Cite id="mp-flaps" />
       </p>
 
-      <h2>After the bolster comes off</h2>
+      <h2 id="after-bolster">After the bolster comes off</h2>
       <p>
         When the bolster comes off, the graft often looks dark red, purple, or bruised. This is common. What matters
-        most is that the graft is stuck down to the wound, and your surgeon will check that.{' '}
+        most is that the graft is stuck down to the wound, and your surgeon will check that.
         <Cite id="davis-2022-vumc-ftsg" /> Call your surgeon if the graft turns white, or if it turns very black in the
-        first 2 weeks. <Cite id="statpearls-skin-grafting" />
+        first 2 weeks.
+        <Cite id="statpearls-skin-grafting" />
       </p>
       <p>
         At first the graft and the spot the skin came from look dark pink. Over the next few months they get lighter and
@@ -110,7 +126,7 @@ export default function SkinGraft() {
         <Cite id="mp-flaps" /> Your surgeon will tell you how to care for the graft from then on.
       </p>
 
-      <h2>What to expect</h2>
+      <h2 id="timeline">What to expect</h2>
       <ul className="timeline">
         <li>
           <span className="when">Days 1 to 7</span>
