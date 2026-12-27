@@ -1,7 +1,7 @@
 {
   "files": {
-    "main.css": "/static/css/main.e925c699.css",
-    "main.js": "/static/js/main.f9b10cf5.js",
+    "main.css": "/static/css/main.4611f89e.css",
+    "main.js": "/static/js/main.effd15ca.js",
     "static/media/lora-latin-500-normal.woff2": "/static/media/lora-latin-500-normal.13b3bc563763a6e1a834.woff2",
     "static/media/lora-latin-600-normal.woff2": "/static/media/lora-latin-600-normal.4517d448c57ad9e9cd13.woff2",
     "static/media/lora-latin-700-normal.woff2": "/static/media/lora-latin-700-normal.29c218455287528c12b2.woff2",
@@ -36,11 +36,11 @@
     "static/media/lora-extra-500-normal.woff2": "/static/media/lora-extra-500-normal.a3c43dea3527e11af550.woff2",
     "static/media/lora-extra-700-normal.woff2": "/static/media/lora-extra-700-normal.abfb1900569aec9eaa8c.woff2",
     "index.html": "/index.html",
-    "main.e925c699.css.map": "/static/css/main.e925c699.css.map",
-    "main.f9b10cf5.js.map": "/static/js/main.f9b10cf5.js.map"
+    "main.4611f89e.css.map": "/static/css/main.4611f89e.css.map",
+    "main.effd15ca.js.map": "/static/js/main.effd15ca.js.map"
   },
   "entrypoints": [
-    "static/css/main.e925c699.css",
-    "static/js/main.f9b10cf5.js"
+    "static/css/main.4611f89e.css",
+    "static/js/main.effd15ca.js"
   ]
 }
